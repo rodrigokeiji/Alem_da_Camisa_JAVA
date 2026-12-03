@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS alem_da_camisa;
+USE alem_da_camisa;
+
+CREATE TABLE IF NOT EXISTS clube (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(80) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS marca (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS camisa (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_clube INT NOT NULL,
+    id_marca INT NOT NULL,
+    temporada VARCHAR(15) NOT NULL,
+    modelo VARCHAR(15) NOT NULL,
+    tamanho VARCHAR(5) NOT NULL,
+    genero VARCHAR(15) NOT NULL,
+    preco DECIMAL(10,2) NOT NULL,
+    estoque INT NOT NULL,
+    FOREIGN KEY (id_clube) REFERENCES clube(id),
+    FOREIGN KEY (id_marca) REFERENCES marca(id)
+);
+
+SELECT * FROM camisa;
